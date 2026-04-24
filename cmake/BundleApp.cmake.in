@@ -1,0 +1,37 @@
+if(NOT DEFINED APP_DIR OR NOT DEFINED BUNDLE_DIR OR NOT DEFINED APP_NAME)
+    message(FATAL_ERROR "APP_DIR, BUNDLE_DIR, and APP_NAME must be provided.")
+endif()
+
+if(NOT EXISTS "${APP_DIR}/${APP_NAME}")
+    message(FATAL_ERROR "Application executable not found: ${APP_DIR}/${APP_NAME}")
+endif()
+
+file(REMOVE_RECURSE "${BUNDLE_DIR}")
+file(MAKE_DIRECTORY "${BUNDLE_DIR}")
+
+file(COPY "${APP_DIR}/${APP_NAME}" DESTINATION "${BUNDLE_DIR}")
+
+if(EXISTS "${APP_DIR}/qt.conf")
+    file(COPY "${APP_DIR}/qt.conf" DESTINATION "${BUNDLE_DIR}")
+endif()
+
+if(EXISTS "${APP_DIR}/platforms")
+    file(COPY "${APP_DIR}/platforms" DESTINATION "${BUNDLE_DIR}")
+endif()
+
+if(EXISTS "${APP_DIR}/assets")
+    file(COPY "${APP_DIR}/assets" DESTINATION "${BUNDLE_DIR}")
+endif()
+
+file(GLOB runtime_dlls "${APP_DIR}/*.dll")
+foreach(runtime_dll IN LISTS runtime_dlls)
+    file(COPY "${runtime_dll}" DESTINATION "${BUNDLE_DIR}")
+endforeach()
+
+file(WRITE "${BUNDLE_DIR}/README.txt"
+"VideoComparer portable bundle\n\
+\n\
+Run ${APP_NAME} directly.\n\
+Keep the platforms and assets folders next to the executable.\n")
+
+message(STATUS "Portable bundle created at: ${BUNDLE_DIR}")

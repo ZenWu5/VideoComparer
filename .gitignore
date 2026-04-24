@@ -1,0 +1,40 @@
+# Build outputs
+/build/
+/out/
+/x64/
+
+# Visual Studio / MSBuild
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.opendb
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.tlog
+*.lastbuildstate
+
+# CMake / Ninja generated files
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+CmakePresets.json
+CTestTestfile.cmake
+cmake_install.cmake
+compile_commands.json
+Testing/
+
+# Local logs and crash dumps
+*.log
+*.dmp
+
+# Qt generated files
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+moc_predefs.h
